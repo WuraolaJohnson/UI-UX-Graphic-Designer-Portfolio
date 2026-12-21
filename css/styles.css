@@ -1135,6 +1135,16 @@ html:not(.dark) .theme-toggle .icon-sun {
   cursor: not-allowed;
 }
 
+.work-image-viewer .lightbox__btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* ---------- About ---------- */
 .about-section {
   overflow: visible;

@@ -420,6 +420,7 @@
       closeProject();
     });
     modal.addEventListener('click', function (event) {
+      if (imageViewer.contains(event.target)) return;
       var rect = modal.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right ||
           event.clientY < rect.top || event.clientY > rect.bottom) closeProject();
