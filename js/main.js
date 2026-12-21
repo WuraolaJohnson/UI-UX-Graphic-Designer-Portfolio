@@ -182,6 +182,7 @@
     }
 
     function moveTo(index, immediate) {
+      window.clearTimeout(settleTimer);
       index = Math.max(0, Math.min(cards.length - 1, index));
       navigationTarget = index;
       var card = cards[index];
@@ -324,6 +325,7 @@
     previous.addEventListener('click', function () { navigate(-1); });
     next.addEventListener('click', function () { navigate(1); });
     carousel.addEventListener('scroll', function () {
+      window.clearTimeout(settleTimer);
       scheduleUpdate();
       if (!supportsScrollEnd) settleCarousel();
     }, { passive: true });
@@ -335,12 +337,14 @@
       var canScroll = horizontalDelta > 0 ? carousel.scrollLeft < maxScroll : carousel.scrollLeft > 0;
       if (horizontalDelta && canScroll) {
         event.preventDefault();
+        window.clearTimeout(settleTimer);
         navigationTarget = null;
         updateCarousel(false);
         carousel.scrollLeft += horizontalDelta;
       }
     }, { passive: false });
     carousel.addEventListener('touchstart', function () {
+      window.clearTimeout(settleTimer);
       navigationTarget = null;
       updateCarousel(false);
     }, { passive: true });
