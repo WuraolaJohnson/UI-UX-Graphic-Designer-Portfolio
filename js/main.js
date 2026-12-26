@@ -2,6 +2,12 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    var savedTheme = localStorage.getItem('theme');
+    if (!savedTheme) savedTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (savedTheme === 'dark') root.classList.add('dark');
+  } catch (e) {}
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -455,19 +461,145 @@
   /* Lightbox */
   var lb = $('#lightbox');
   if (lb) {
-    var thumbs = $$('#gallery button[data-index]'), cur = 0, opener = null;
+    var activeThumbs = [], cur = 0, opener = null;
     var vis = $('#lb-visual'), cap = $('#lb-caption'), fig = $('#lb-figure');
-    function show(i) {
-      cur = (i + thumbs.length) % thumbs.length;
-      var t = thumbs[cur];
-      fig.className = 'lightbox__figure ratio-' + t.getAttribute('data-ratio');
-      vis.innerHTML = $('.gallery__media', t).innerHTML;
-      cap.textContent = t.getAttribute('data-title') + ' · ' + t.getAttribute('data-kind');
-      lb.setAttribute('aria-label', cap.textContent);
+    function stopWebPreview(button) {
+      var preview = $('.web-project__hover-video', button);
+      if (!preview) return;
+      preview.pause();
+      if (preview.readyState) preview.currentTime = 0;
+      button.classList.remove('is-previewing');
     }
-    function open(i, from) { opener = from; show(i); lb.classList.add('open'); document.body.classList.add('no-scroll'); $('[data-lb="close"]', lb).focus(); }
-    function close() { lb.classList.remove('open'); document.body.classList.remove('no-scroll'); if (opener) opener.focus(); }
-    thumbs.forEach(function (t, i) { t.addEventListener('click', function () { open(i, t); }); });
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $$('#web-design-gallery .gallery__btn[data-video]').forEach(function (button) {
+        var preview = $('.web-project__hover-video', button);
+        if (!preview) return;
+        button.addEventListener('mouseenter', function () {
+          if (!preview.getAttribute('src')) {
+            preview.src = button.getAttribute('data-video');
+            preview.load();
+          }
+          button.classList.add('is-previewing');
+          var playback = preview.play();
+          if (playback && playback.catch) {
+            playback.catch(function (error) {
+              button.classList.remove('is-previewing');
+              if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+                console.error('Unable to play project preview.', error);
+              }
+            });
+          }
+        });
+        button.addEventListener('mouseleave', function () {
+          stopWebPreview(button);
+        });
+        preview.addEventListener('ended', function () {
+          stopWebPreview(button);
+        });
+      });
+    }
+    function clearMedia() {
+      var activeVideo = $('video', vis);
+      if (activeVideo) {
+        activeVideo.pause();
+        activeVideo.removeAttribute('src');
+        activeVideo.load();
+      }
+      vis.innerHTML = '';
+    }
+    function show(i) {
+      if (!activeThumbs.length) return;
+      cur = (i + activeThumbs.length) % activeThumbs.length;
+      var t = activeThumbs[cur];
+      var videoSrc = t.getAttribute('data-video');
+      fig.className = 'lightbox__figure ratio-' + t.getAttribute('data-ratio');
+      clearMedia();
+      if (videoSrc) {
+        var posterImg = $('.gallery__image', t);
+        var video = document.createElement('video');
+        var source = document.createElement('source');
+        source.src = videoSrc;
+        source.type = 'video/mp4';
+        video.appendChild(source);
+        if (posterImg) {
+          video.poster = posterImg.currentSrc || posterImg.src;
+          video.setAttribute('aria-label', posterImg.alt || t.getAttribute('data-title'));
+        }
+        video.controls = true;
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        vis.appendChild(video);
+        video.load();
+        var playback = video.play();
+        if (playback && playback.catch) playback.catch(function () {});
+      } else {
+        vis.innerHTML = $('.gallery__media', t).innerHTML;
+      }
+      var title = t.getAttribute('data-title');
+      var kind = t.getAttribute('data-kind');
+      var description = t.getAttribute('data-description');
+      lb.classList.toggle('lightbox--project', Boolean(videoSrc && description));
+      if (videoSrc && description) {
+        var details = document.createElement('div');
+        var projectCategory = document.createElement('p');
+        var projectTitle = document.createElement('h2');
+        var projectDescription = document.createElement('p');
+        var projectTechnologies = document.createElement('p');
+        details.className = 'lightbox__project-details';
+        projectCategory.className = 'lightbox__project-category';
+        projectCategory.textContent = kind;
+        projectTitle.className = 'lightbox__project-title';
+        projectTitle.textContent = title;
+        projectDescription.className = 'lightbox__project-description';
+        projectDescription.textContent = description;
+        projectTechnologies.className = 'lightbox__project-technologies';
+        projectTechnologies.textContent = 'Technologies used: ' + (t.getAttribute('data-technologies') || 'Not listed');
+        details.appendChild(projectCategory);
+        details.appendChild(projectTitle);
+        details.appendChild(projectDescription);
+        details.appendChild(projectTechnologies);
+        var liveUrl = t.getAttribute('data-live-url');
+        if (liveUrl) {
+          var projectLink = document.createElement('a');
+          projectLink.className = 'lightbox__project-link';
+          projectLink.href = liveUrl;
+          projectLink.target = '_blank';
+          projectLink.rel = 'noopener noreferrer';
+          projectLink.textContent = 'Visit live website';
+          details.appendChild(projectLink);
+        }
+        cap.replaceChildren(details);
+        lb.setAttribute('aria-label', title + ' project preview');
+      } else {
+        cap.textContent = title + ' · ' + kind;
+        lb.setAttribute('aria-label', cap.textContent);
+      }
+    }
+    function open(t) {
+      var gallery = t.closest('.gallery');
+      activeThumbs = gallery ? $$('button[data-index]', gallery) : [];
+      opener = t;
+      stopWebPreview(t);
+      root.classList.add('lightbox-open');
+      lb.classList.add('open');
+      document.body.classList.add('no-scroll');
+      show(activeThumbs.indexOf(t));
+      $('[data-lb="close"]', lb).focus();
+    }
+    function close() {
+      lb.classList.remove('open');
+      lb.classList.remove('lightbox--project');
+      document.body.classList.remove('no-scroll');
+      root.classList.remove('lightbox-open');
+      clearMedia();
+      if (opener) opener.focus();
+    }
+    $$('.gallery button[data-index]').forEach(function (t) {
+      t.addEventListener('click', function () { open(t); });
+    });
     lb.addEventListener('click', function (e) {
       var a = e.target.closest('[data-lb]');
       if (a) { e.stopPropagation(); var k = a.getAttribute('data-lb'); if (k === 'close') close(); else show(cur + (k === 'next' ? 1 : -1)); }

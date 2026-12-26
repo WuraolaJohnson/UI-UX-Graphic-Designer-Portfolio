@@ -18,9 +18,8 @@
     <meta property="og:url" content="https://alexmorgan.design/" />
     <meta property="og:image" content="https://alexmorgan.design/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css" />
-    <script src="js/theme.js"></script>
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 
 <body>
@@ -39,7 +38,6 @@
                             <a href="#about" class="nav__link">About</a>
                             <a href="#experience" class="nav__link">Experience</a>
                             <a href="#services" class="nav__link">Services</a>
-                            <a href="#contact" class="nav__link">Contact</a>
                         </div>
                         <button type="button" class="theme-toggle theme-toggle--desktop"
                             aria-label="Switch to dark theme"><span class="icon-moon"><svg
@@ -625,7 +623,8 @@
                                 <path d="m2 6 3-3 3.5 3.5"></path>
                             </svg>
                             <h3 class="service__title">Motion Design</h3>
-                            <p class="service__text">Bringing ideas to life with movement, transitions, and visual storytelling.</p>
+                            <p class="service__text">Bringing ideas to life with movement, transitions, and visual
+                                storytelling.</p>
                         </div>
                     </li>
                     <li class="service">
@@ -639,7 +638,8 @@
                                 <circle cx="6" cy="18" r="3"></circle>
                             </svg>
                             <h3 class="service__title">Video Editing</h3>
-                            <p class="service__text">Editing video content with polished pacing, transitions, and engaging visuals.</p>
+                            <p class="service__text">Editing video content with polished pacing, transitions, and
+                                engaging visuals.</p>
                         </div>
                     </li>
                 </ul>
@@ -757,6 +757,105 @@
                 </ul>
             </div>
         </section>
+
+        <section id="web-design" aria-labelledby="wd-title" class="section section--bordered">
+            <div class="container">
+                <div class="reveal gallery-intro">
+                    <h2 id="wd-title" class="h2">Web Design</h2>
+                    <p class="lead">Website walkthroughs for digital brands. Select a project to preview it larger.</p>
+                </div>
+                <ul id="web-design-gallery" class="gallery web-projects">
+                    <li class="gallery__item">
+                        <div class="reveal web-project__media">
+                            <button type="button" class="gallery__btn" data-index="0"
+                                data-title="Paystack Website" data-kind="Web Design" data-ratio="16-9"
+                                data-video="assets/videos/paystack%20website.mp4"
+                                data-description="A website walkthrough for a digital payments platform."
+                                data-technologies="Figma"
+                                aria-label="Play Paystack Website video and view project details">
+                                <div class="gallery__media"><img class="gallery__image"
+                                        src="assets/images/video-posters/paystack-website.jpg"
+                                        alt="Paystack website homepage walkthrough preview" loading="lazy"
+                                        decoding="async">
+                                    <video class="web-project__hover-video" muted playsinline preload="none"
+                                        poster="assets/images/video-posters/paystack-website.jpg"
+                                        aria-hidden="true"></video>
+                                </div>
+                                <span class="gallery__play" aria-hidden="true"><svg viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+                                    </svg></span>
+                            </button>
+                        </div>
+                        <div class="reveal web-project__info">
+                            <p class="eyebrow">Web Design</p>
+                            <h3 class="web-project__title">Paystack Website</h3>
+                            <p class="web-project__description">A website walkthrough for a digital payments platform.</p>
+                            <p class="web-project__technologies"><span>Technologies used</span>Figma</p>
+                        </div>
+                    </li>
+                    <li class="gallery__item">
+                        <div class="reveal web-project__media">
+                            <button type="button" class="gallery__btn" data-index="1"
+                                data-title="Trading Website" data-kind="UI/UX Design" data-ratio="16-9"
+                                data-video="assets/videos/trading%20website.mp4"
+                                data-description="A walkthrough of a trading website interface."
+                                data-technologies="Figma"
+                                aria-label="Play Trading Website video and view project details">
+                                <div class="gallery__media"><img class="gallery__image"
+                                        src="assets/images/video-posters/trading-website.jpg"
+                                        alt="Metro Plan B trading website walkthrough preview" loading="lazy"
+                                        decoding="async">
+                                    <video class="web-project__hover-video" muted playsinline preload="none"
+                                        poster="assets/images/video-posters/trading-website.jpg"
+                                        aria-hidden="true"></video>
+                                </div>
+                                <span class="gallery__play" aria-hidden="true"><svg viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+                                    </svg></span>
+                            </button>
+                        </div>
+                        <div class="reveal web-project__info">
+                            <p class="eyebrow">UI/UX Design</p>
+                            <h3 class="web-project__title">Trading Website</h3>
+                            <p class="web-project__description">A walkthrough of a trading website interface.</p>
+                            <p class="web-project__technologies"><span>Technologies used</span>Figma</p>
+                        </div>
+                    </li>
+                    <li class="gallery__item">
+                        <div class="reveal web-project__media">
+                            <button type="button" class="gallery__btn" data-index="2"
+                                data-title="ASOS Website" data-kind="E-commerce Design" data-ratio="16-9"
+                                data-video="assets/videos/ASOS%20website.mp4"
+                                data-description="A fashion e-commerce website walkthrough."
+                                data-technologies="Figma"
+                                aria-label="Play ASOS Website video and view project details">
+                                <div class="gallery__media"><img class="gallery__image"
+                                        src="assets/images/video-posters/asos-website.jpg"
+                                        alt="ASOS fashion e-commerce website walkthrough preview" loading="lazy"
+                                        decoding="async">
+                                    <video class="web-project__hover-video" muted playsinline preload="none"
+                                        poster="assets/images/video-posters/asos-website.jpg"
+                                        aria-hidden="true"></video>
+                                </div>
+                                <span class="gallery__play" aria-hidden="true"><svg viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+                                    </svg></span>
+                            </button>
+                        </div>
+                        <div class="reveal web-project__info">
+                            <p class="eyebrow">E-commerce Design</p>
+                            <h3 class="web-project__title">ASOS Website</h3>
+                            <p class="web-project__description">A fashion e-commerce website walkthrough.</p>
+                            <p class="web-project__technologies"><span>Technologies used</span>Figma</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
 
         <section id="contact" aria-labelledby="contact-title" class="section section--bordered">
             <div class="container contact">
